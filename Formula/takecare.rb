@@ -8,28 +8,29 @@ class Takecare < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/Agaetis-IT/takecare-agents/releases/download/v0.6.2/takecare-0.6.2-darwin-arm64.tar.gz"
-      sha256 "955c8bd8769d80cd138d3dd5cd7fb7eddfc1d2b592ec6e66497b44905feb50a1"
+      url "https://github.com/Agaetis-IT/takecare-agents/releases/download/v0.7.0/takecare-0.7.0-darwin-arm64.tar.gz"
+      sha256 "fe0ff248c92ecf7ba436f8b9e16ed62ccfd10d519b3bc73841c0440685e0d576"
     end
     on_intel do
-      url "https://github.com/Agaetis-IT/takecare-agents/releases/download/v0.6.2/takecare-0.6.2-darwin-amd64.tar.gz"
-      sha256 "04605c976bc15cf431104dbe3195ab17f88bc101b80cc35792895cd0f4ba186c"
+      url "https://github.com/Agaetis-IT/takecare-agents/releases/download/v0.7.0/takecare-0.7.0-darwin-amd64.tar.gz"
+      sha256 "42d22c5deb229692f1bda495b868f51bac64885c030d29a10dd0c297e98d9822"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Agaetis-IT/takecare-agents/releases/download/v0.6.2/takecare-0.6.2-linux-arm64.tar.gz"
-      sha256 "1193f78b1c773e57a39df0f4dc9474ebb23734cd5a74d20fe736e62aeb983f7d"
+      url "https://github.com/Agaetis-IT/takecare-agents/releases/download/v0.7.0/takecare-0.7.0-linux-arm64.tar.gz"
+      sha256 "120d64bb447784d271f43ca5844a8f57725e71f2f3835cb05606d238857739e4"
     end
     on_intel do
-      url "https://github.com/Agaetis-IT/takecare-agents/releases/download/v0.6.2/takecare-0.6.2-linux-amd64.tar.gz"
-      sha256 "47871aa1e625ad8d1a41d76c233f7f2a34d84c4a07e1f6ff1dbe53c7edcc8328"
+      url "https://github.com/Agaetis-IT/takecare-agents/releases/download/v0.7.0/takecare-0.7.0-linux-amd64.tar.gz"
+      sha256 "078f4608a05597fe52c5978d906a228bd39bceb21482dc1dd2a02d07cd42b462"
     end
   end
 
   def install
     bin.install "takecare"
+    generate_completions_from_executable(bin/"takecare", "completion")
     prefix.install "LICENSE", "NOTICE", "licenses"
   end
 
